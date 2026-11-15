@@ -68,7 +68,11 @@
    
    <xsl:template match="letter" mode="toc">
        <tr>
-           <td><xsl:apply-templates select="descendant::headLine"/></td><!--first column data cell: to hold the date of the letter-->
+           <td>
+               <a href="#{@xml:id}">
+                   <xsl:apply-templates select="descendant::headLine"/>
+               </a>
+           </td><!--first column data cell: to hold the date of the letter-->
            <td>
                <xsl:value-of select="string-join(sort(distinct-values(descendant::person ! normalize-space())),', ')"/>
            </td><!--second column data cell: to hold a sorted, string-joined list of persons mentioned. -->
@@ -86,7 +90,7 @@
     <!-- ************************************************* -->
     
     <xsl:template match="letter">
-        <section class="readingView">
+        <section class="readingView" id="{@xml:id}">
             <xsl:apply-templates/>
         </section>
         
